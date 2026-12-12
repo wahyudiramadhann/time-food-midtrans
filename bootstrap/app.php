@@ -12,11 +12,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-         $middleware->validateCsrfTokens(except: [
+        $middleware->trustProxies(at: '*');
+
+        $middleware->validateCsrfTokens(except: [
             'midtrans/notification',
         ]);
-         $middleware->alias([
-        'role' => \App\Http\Middleware\CheckRole::class,
+
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
